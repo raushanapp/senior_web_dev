@@ -39,3 +39,16 @@ let meh: undefined = undefined;
 let noo: null = null;
 
 //  Tuple
+let basket: [string, number];
+basket = ["apple", 5];
+
+//  Enum means enumerable
+
+enum size {
+  small = 1,
+  medium = 2,
+  large = 3,
+}
+
+let sizeName: string | undefined = size[2];
+console.log(sizeName);
