@@ -52,3 +52,90 @@ enum size {
 
 let sizeName: string | undefined = size[2];
 console.log(sizeName);
+
+//  any  - !!!!!!!!!!!!!! BE CAREFUL
+
+let whatever: any = "aghhhh h hsfsdjkfsdk";
+whatever = 42;
+whatever = true;
+whatever = basket;
+
+//  Void
+
+let sing = (): void => {
+  console.log("lalalalalala");
+};
+sing();
+
+// never
+// 1. check two thing
+//    a. function never returns
+//    b. function always throws an error
+// 2. example of never function
+
+let error = (): never => {
+  throw new Error("Something went wrong");
+};
+error();
+
+//  Interface
+
+interface RobotArmy {
+  count: number;
+  type: string;
+  magic: string;
+}
+
+class Humanoid implements RobotArmy {
+  count: number;
+  type: string;
+  magic: string;
+
+  constructor(count: number, type: string, magic: string) {
+    this.count = count;
+    this.type = type;
+    this.magic = magic;
+  }
+  fightRobotArmy(): string {
+    return `Fighting robot army with ${this.count} ${this.type} units and ${this.magic} magic`;
+  }
+
+  useMagic(): string {
+    return `Using ${this.magic} magic`;
+  }
+}
+
+const humanoid = new Humanoid(10, "infantry", "fire");
+console.log(humanoid.fightRobotArmy());
+console.log(humanoid.useMagic());
+
+interface AdvanceRobotArmy {
+  advancedMagic: string;
+  useAdvancedMagic(): string;
+  useMagic(): string;
+  fightRobotArmy(): string;
+  useBasicMagic(): string;
+  killCount: number;
+}
+class AdvancedHumanoid extends Humanoid implements AdvanceRobotArmy {
+  constructor(
+    count: number,
+    type: string,
+    magic: string,
+    public advancedMagic: string,
+    public killCount: number,
+  ) {
+    super(count, type, magic);
+  }
+
+  useAdvancedMagic(): string {
+    return `Using ${this.advancedMagic} advanced magic`;
+  }
+
+  useBasicMagic(): string {
+    return `Using ${this.magic} basic magic`;
+  }
+}
+
+const advance = new AdvancedHumanoid(10, "infantry", "fire", "ice", 5);
+console.log(advance.useMagic());
